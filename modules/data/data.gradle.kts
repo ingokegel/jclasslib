@@ -10,7 +10,7 @@ configurePublishing()
 
 dependencies {
     commonTestImplementation(kotlin("test"))
-    commonMainImplementation("org.jetbrains.kotlinx:kotlinx-io-core:0.6.0")
+    commonMainImplementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.3")
 }
 
 kotlin {
@@ -25,7 +25,7 @@ kotlin {
     sourceSets {
         getByName("jvmTest") {
             dependencies {
-                implementation("org.ow2.asm:asm:9.7.1")
+                implementation("org.ow2.asm:asm:9.11.1")
             }
         }
     }

@@ -1,4 +1,6 @@
 import org.gradle.plugins.ide.idea.model.IdeaModel
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 
 plugins {
     idea
@@ -23,11 +25,6 @@ subprojects {
                 includeGroup("com.github.ingokegel")
                 // multi-module assertj-swing fork with JUnit jupiter support
                 includeGroup("com.github.ingokegel.assertj-swing")
-            }
-        }
-        maven("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven") {
-            content {
-                includeGroup("org.jetbrains.kotlinx")
             }
         }
         mavenCentral()
@@ -59,6 +56,15 @@ subprojects {
         }
     }
 
+}
+
+// Keep the Kotlin/JS test tooling on patched npm dependency versions.
+plugins.withType<YarnPlugin> {
+    configure<YarnRootExtension> {
+        nodeJsRoot.versions.mocha.version = "12.0.3"
+        resolution("glob", "14.0.6")
+        resolution("minimatch", "11.0.13")
+    }
 }
 
 tasks {
